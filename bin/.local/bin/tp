@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# tp [folder]  Open or return to a project's tmux session.
+# Without a folder, pick from ~/projects, ~/work, ~/code and recent folders.
+set -euo pipefail
+if [[ $# -gt 0 ]]; then
+    dir=$1
+else
+    dir=$({
+        for root in ~/projects ~/work ~/code; do
+            [[ -d $root ]] && find "$root" -mindepth 1 -maxdepth 1 -type d
+        done
+        [[ -d ~/dotfiles ]] && echo ~/dotfiles
+        command -v zoxide >/dev/null && zoxide query -l || true
+    } | awk '!seen[$0]++' | fzf --prompt='Project > ' --reverse) || exit 0
+fi
+dir=$(realpath -e -- "$dir")
+[[ -d $dir ]] || { echo "Not a folder: $dir" >&2; exit 1; }
+name=$(basename "$dir" | tr -c '[:alnum:]_\n-' '_')
+
+# Folder a session belongs to; restored sessions only know their first pane's
+owner() {
+    local p
+    p=$(tmux show-options -qv -t "=$1:" @project)
+    [[ -n $p ]] || p=$(tmux list-panes -s -t "=$1" -F '#{pane_current_path}' | head -1)
+    echo "$p"
+}
+
+# A different folder with the same name gets its parent added
+if tmux has-session -t "=$name" 2>/dev/null && [[ $(owner "$name") != "$dir" ]]; then
+    name="$(basename "$(dirname "$dir")" | tr -c '[:alnum:]_\n-' '_')-$name"
+fi
+if ! tmux has-session -t "=$name" 2>/dev/null; then
+    tmux new-session -d -s "$name" -n editor -c "$dir"
+    tmux set-option -t "=$name:" @project "$dir"
+    tmux new-window -d -t "=$name:" -n server -c "$dir"
+    tmux new-window -d -t "=$name:" -n logs -c "$dir"
+    tmux send-keys -t "=$name:editor" nvim Enter
+fi
+if [[ -n ${TMUX:-} ]]; then tmux switch-client -t "=$name"; else exec tmux attach -t "=$name"; fi

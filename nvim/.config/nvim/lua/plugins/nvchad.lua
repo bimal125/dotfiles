@@ -19,7 +19,7 @@ return {
   },
   { "mason-org/mason.nvim", keys = { { "<leader>cm", false } } },
   { "folke/which-key.nvim", opts = { preset = "modern", spec = { { "<leader>k", group = "diagnostics" }, { "<leader>x", desc = "Close buffer" } } } },
-  { "neovim/nvim-lspconfig", opts = { servers = { ["*"] = { keys = { { "<c-k>", false, mode = "i" } } } } } },
+  { "neovim/nvim-lspconfig", opts = { servers = { ["*"] = { keys = { { "<c-k>", false, mode = "i" }, { "<a-n>", false } } } } } },
 
   -- NvChad has a plain command line, and this is lighter
   { "folke/noice.nvim", enabled = false },
