@@ -53,7 +53,7 @@ map("n", "<leader>wK", "<cmd>WhichKey<cr>", { desc = "All keys" })
 
 -- LSP
 map("n", "<leader>ra", vim.lsp.buf.rename, { desc = "Rename symbol" })
-map("n", "<leader>ds", vim.diagnostic.setloclist, { desc = "List diagnostics" })
+map("n", "<leader>kl", vim.diagnostic.setloclist, { desc = "List diagnostics" })
 
 -- Terminals (separate count = separate terminal)
 local function term(id, win) return function() Snacks.terminal.toggle(nil, { count = id, win = win }) end end
