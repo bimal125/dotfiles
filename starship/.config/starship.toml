@@ -1,12 +1,13 @@
-# Two-line prompt in Gruvbox light colours: where I am, Git state, tools
-add_newline = true
+# One-line prompt in Gruvbox light colours. Left: where I am and Git state.
+# Right: tool versions and how long slow commands took.
+add_newline = false
 command_timeout = 1000
-format = """$username$hostname$directory$git_branch$git_state$git_status$python$nodejs$golang$docker_context$jobs$cmd_duration
-$character"""
+format = "$username$hostname$directory$git_branch$git_state$git_status$jobs$character"
+right_format = "$cmd_duration$python$nodejs$golang"
 
 [directory]
 style = "bold #076678"
-truncation_length = 4
+truncation_length = 3
 truncate_to_repo = false
 truncation_symbol = "…/"
 read_only = " "
