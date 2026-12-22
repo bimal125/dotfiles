@@ -25,9 +25,9 @@ order += "battery 0"
 #order += "load"
 order += "cpu_temperature 0"
 order += "cpu_usage"
-order += "tztime local"
+#order += "tztime local"
 order += "volume master"
-order += "mpd"
+#order += "mpd"
 order += "time"
 
 wireless _first_ {
@@ -43,7 +43,13 @@ ethernet enp3s0 {
 
 battery 0 {
     format = " %status %percentage %remaining"
-    path = "/sys/class/power_supply/BAT1/uevent"
+    format_down = "No battery"
+    status_chr = "CHR"
+    status_bat = "BAT"
+    status_unk = "UNK"
+    status_full = "FULL"
+    low_threshold = 15
+    path = "/sys/class/power_supply/BAT%d/uevent"
  }
 
 run_watch DHCP {
@@ -73,14 +79,15 @@ disk "/" {
 volume master {
     format = " %volume"
     format_muted = " %volume"
-    device = "pulse:1"
+    device = "pulse"
     #mixer = "Master"
     #mixer_idx = 0
 }
 time {
     format = "%Y-%m-%d %H:%M:%S"
 }
-# cpu_temperature 0 {
-#         format = ": %degrees °C"
-#         path = "/sys/devices/platform/coretemp.0/hwmon/hwmon0/temp2_input"
-# }
+cpu_temperature 0 {
+        format = ": %degrees °C"
+        # hwmon numbering can change between boots, so match it with a glob
+        path = "/sys/devices/platform/coretemp.0/hwmon/hwmon*/temp1_input"
+}
