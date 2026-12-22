@@ -1,0 +1,19 @@
+#!/usr/bin/python3
+"""keyrate [delay_ms repeats_per_second]  Show or set how fast held keys repeat (X11)."""
+import ctypes as c, sys
+
+x = c.CDLL("libX11.so.6")
+x.XOpenDisplay.restype = c.c_void_p
+dpy = c.c_void_p(x.XOpenDisplay(None))
+if not dpy:
+    sys.exit("No X display")
+KEYBOARD = 0x100  # XkbUseCoreKbd
+if len(sys.argv) == 3:
+    delay, rate = int(sys.argv[1]), int(sys.argv[2])
+    if not (100 <= delay <= 2000 and 1 <= rate <= 100):
+        sys.exit("Use a delay of 100-2000 ms and a rate of 1-100 per second")
+    x.XkbSetAutoRepeatRate(dpy, KEYBOARD, c.c_uint(delay), c.c_uint(1000 // rate))
+    x.XSync(dpy, 0)
+d, i = c.c_uint(), c.c_uint()
+x.XkbGetAutoRepeatRate(dpy, KEYBOARD, c.byref(d), c.byref(i))
+print(f"delay {d.value} ms, {1000 // max(i.value, 1)} repeats per second")
