@@ -1,0 +1,56 @@
+# Two-line prompt in Gruvbox light colours: where I am, Git state, tools
+add_newline = true
+command_timeout = 1000
+format = """$username$hostname$directory$git_branch$git_state$git_status$python$nodejs$golang$docker_context$jobs$cmd_duration
+$character"""
+
+[directory]
+style = "bold #076678"
+truncation_length = 4
+truncate_to_repo = false
+truncation_symbol = "…/"
+read_only = " "
+
+[git_branch]
+symbol = " "
+style = "bold #8f3f71"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#9d0006"
+format = "([$all_status$ahead_behind]($style) )"
+modified = "~${count} "
+staged = "+${count} "
+untracked = "?${count} "
+deleted = "-${count} "
+stashed = ""
+ahead = "⇡${count} "
+behind = "⇣${count} "
+
+[python]
+symbol = " "
+style = "#b57614"
+format = "[$symbol$version( \\($virtualenv\\))]($style) "
+
+[nodejs]
+symbol = " "
+style = "#79740e"
+format = "[$symbol$version]($style) "
+
+[golang]
+symbol = " "
+style = "#427b58"
+format = "[$symbol$version]($style) "
+
+[docker_context]
+disabled = true
+
+[cmd_duration]
+min_time = 3000
+style = "#7c6f64"
+format = "[took $duration]($style) "
+
+[character]
+success_symbol = "[❯](bold #79740e)"
+error_symbol = "[❯](bold #9d0006)"
+vimcmd_symbol = "[❮](bold #b57614)"

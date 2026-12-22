@@ -1,3 +1,16 @@
+[window]
+padding = { x = 10, y = 8 }
+dynamic_padding = true
+
+[font]
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+
+[scrolling]
+history = 20000
+
+[selection]
+save_to_clipboard = true
+
 [[colors.indexed_colors]]
 color = "0xbdb6c5"
 index = 16
@@ -61,5 +74,5 @@ background = "0xf9f5d7"
 foreground = "0x282828"
 
 [colors.selection]
-background = "0x44475a"
-text = "0xf8f8f2"
+background = "0xd5c4a1"
+text = "0x282828"
